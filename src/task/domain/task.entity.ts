@@ -12,7 +12,7 @@ export class Task  {
 
     // Logica en la capa de dominio 
     complete() {
-        this.status = 'COMPLETE';
+        this.status = 'COMPLETED';
     }
 } 
 
