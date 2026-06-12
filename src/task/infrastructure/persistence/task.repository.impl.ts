@@ -4,11 +4,16 @@ import { Injectable } from '@nestjs/common';
 
 @Injectable()
 export class TaskRepositoryImpl implements ItaskRepository {
-    update(task: Task): Promise<Task> {
-        throw new Error('Method not implemented.');
+    async update(updateTask: Task): Promise<Task> {
+        const index = this.tasks.findIndex(t => t.id == updateTask.id);
+        this.tasks[index] = updateTask;
+        return updateTask;
     }
-    delete(id: string): Promise<boolean> {
-        throw new Error('Method not implemented.');
+    async delete(id: string): Promise<boolean> {
+        const index = this.tasks.findIndex(t => t.id == id);
+        if (index === -1) return false;
+        this.tasks.splice(index, 1);
+        return true;
     }
     private tasks: Task[] = [];
 
@@ -25,6 +30,8 @@ export class TaskRepositoryImpl implements ItaskRepository {
         return this.tasks.find(task => task.id === id) || null;
          
     }
+
+
 
 }
 
