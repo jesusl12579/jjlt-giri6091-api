@@ -42,3 +42,12 @@ bootstrap();
 
 
 // npm i --save @nestjs/swagger
+
+
+//Uso de Prisma ORM
+
+//? npm i -D prisma 
+
+//npm i @prisma/client
+
+//npx prisma init --datasource-provider postgresql
