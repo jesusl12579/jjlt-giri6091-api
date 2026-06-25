@@ -4,7 +4,7 @@ import { GetTaskByIdUseCase } from "@/task/applitcation/get-task-by-id.use-case"
 import { UpdateTaskUseCase } from "@/task/applitcation/update-task.use-case";
 import { ItaskRepositoryToken } from "@/task/domain/task.repository.interface";
 import type { ItaskRepository } from "@/task/domain/task.repository.interface";
-import { Body, Controller, Delete, Get, HttpCode, HttpStatus, Inject, Param, Patch, Post } from "@nestjs/common";
+import { Body, Controller, Delete, Get, HttpCode, HttpStatus, Inject, Param, ParseIntPipe, Patch, Post } from "@nestjs/common";
 import { ApiOperation, ApiParam, ApiRequestTimeoutResponse, ApiResponse, ApiTags } from "@nestjs/swagger";
 import { UpdateExpression } from "typescript";
 import { CreateTaskDto } from "./dtos/create-task.dto";
@@ -42,16 +42,15 @@ export class TasksController {
     @ApiParam({ name: 'id', description: 'ID de la tarea (UUID)' })
     @ApiResponse({ status: HttpStatus.OK, description: 'Tarea Encontrada'})
     @ApiResponse({ status: HttpStatus.NOT_FOUND, description: 'Tarea No Encontrada'})
-    async findOne(@Param("id")id: string) {
+    async findOne(@Param("id", ParseIntPipe)id: number)  {
         return this.getTaskByIdUseCase.execute(id);
     }
 
     @Patch(":id")
     @ApiOperation({summary: "Actualiza la tarea por ID"})
     @ApiParam({name: "id",description: "ID de la Tarea(UUID)" })
-    async update(@Param("id") id: string, @Body() updateTask: UpdateTaskDto){
+    async update(@Param("id", ParseIntPipe) id: number, @Body() updateTask: UpdateTaskDto){
         return this.updateTaskByUseCase.execute(id, updateTask);
-
     }
 
     @Delete(":id")
@@ -59,7 +58,7 @@ export class TasksController {
     @ApiOperation ({summary: "Eliminar la tarea por ID"})
     @ApiParam({name: "id",description: "ID de la Tarea(UUID)" })
     @ApiResponse({status: HttpStatus.NO_CONTENT, description: "Tarea Eliminada"})
-    async delete(@Param("id") id: string){
+    async delete(@Param("id", ParseIntPipe) id: number){
         return this.deleteTaskByUseCase.execute(id);
     }
 }

@@ -20,7 +20,7 @@ import { DeleteTaskUseCase } from "../applitcation/delete-task.use-case";
             useClass: TaskRepositoryImpl
         }
     ],
-    exports: []
+    exports: [ CreateTaskUseCase ]
 })
 
 export class TaskModule {
