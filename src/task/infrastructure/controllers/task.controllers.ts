@@ -20,8 +20,7 @@ export class TasksController {
         private readonly getTaskByIdUseCase: GetTaskByIdUseCase,
         private readonly updateTaskByUseCase: UpdateTaskUseCase,
         private readonly deleteTaskByUseCase: DeleteTaskUseCase,
-        @Inject(ItaskRepositoryToken) 
-        private readonly taskRepository: ItaskRepository
+        @Inject(ItaskRepositoryToken) private readonly taskRepository: ItaskRepository
     ){}
 
     @Get()

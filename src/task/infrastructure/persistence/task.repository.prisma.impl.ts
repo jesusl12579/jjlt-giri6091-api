@@ -2,17 +2,18 @@ import { PrismaService } from "@/prisma/prisma.service";
 import { Task } from "@/task/domain/task.entity";
 import { ItaskRepository } from "@/task/domain/task.repository.interface";
 import { Injectable } from "@nestjs/common";
+import { asyncWrapProviders } from "async_hooks";
 
 
 @Injectable()
-export class TaskRepositoryImpl implements ItaskRepository {
+export class TaskRepositoryPrismaImpl implements ItaskRepository {
 
     constructor (private readonly prisma: PrismaService){ }
 
     async create(task: Task): Promise<Task> {
         const { id, ...data } = task;
         const createdTask = await this.prisma.task.create({
-            data: task
+            data: data
         }) as Task; 
 
         return createdTask;
@@ -25,14 +26,34 @@ export class TaskRepositoryImpl implements ItaskRepository {
         
         return tasks;
     }
-    findById(id: number): Promise<Task | null> {
-        throw new Error("Method not implemented.");
+    async findById(id: number): Promise<Task | null> {
+        const task = await this.prisma.task.findUnique({
+            where: { id }
+        }) as Task | null;
+
+        return task;
     }
-    update(task: Task): Promise<Task> {
-        throw new Error("Method not implemented.");
-    }
-    delete(id: number): Promise<boolean> {
-        throw new Error("Method not implemented.");
+
+    async update(task: Task): Promise<Task> {
+        const updated = await this.prisma.task.update({
+            where: { id: task.id},
+            data: {
+                title: task.title,
+                description: task.description,
+                status: task.status
+            }
+        }) as Task;
+        return updated;
+    } 
+
+
+    async delete(id: number): Promise<boolean> {
+        try {
+            await this.prisma.task.delete({ where: { id }});
+            return true;
+        } catch (error){
+            return false;
+        }
     }
     
 }

@@ -6,7 +6,7 @@ export class CreateTaskDto {
     @ApiProperty({
             description: "Titulo de la Tarea",
             example: "This is a description",
-            required: false
+            required: true
     })
     @IsString()
     @IsNotEmpty()
@@ -15,9 +15,9 @@ export class CreateTaskDto {
     title!: string;
     
     @ApiProperty({
-            description: "Titulo de la Tarea",
+            description: "Descripción general de la tarea",
             example: "This is a description",
-            required: false
+            required: true
     })
     
     @IsString()

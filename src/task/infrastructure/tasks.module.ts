@@ -6,6 +6,7 @@ import { TaskRepositoryImpl } from "./persistence/task.repository.impl";
 import { GetTaskByIdUseCase } from "../applitcation/get-task-by-id.use-case";
 import { UpdateTaskUseCase } from "../applitcation/update-task.use-case";
 import { DeleteTaskUseCase } from "../applitcation/delete-task.use-case";
+import { TaskRepositoryPrismaImpl } from "./persistence/task.repository.prisma.impl";
 
 
 @Module({
@@ -17,7 +18,7 @@ import { DeleteTaskUseCase } from "../applitcation/delete-task.use-case";
         DeleteTaskUseCase,
         {
             provide: ItaskRepositoryToken,
-            useClass: TaskRepositoryImpl
+            useClass: TaskRepositoryPrismaImpl
         }
     ],
     exports: [ CreateTaskUseCase ]
